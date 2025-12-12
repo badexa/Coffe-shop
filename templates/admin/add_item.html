@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Add Menu Item - Calisto Admin{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container" style="max-width: 600px;">
+        <h1 class="section-title">Add New Menu Item</h1>
+
+        <form method="POST" class="form" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ form.name.label(class="form-label") }}
+                {% if form.name.errors %}
+                    {{ form.name(class="form-input is-invalid") }}
+                    <ul class="form-errors">
+                        {% for error in form.name.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    {{ form.name(class="form-input", placeholder="Item Name") }}
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-input form-textarea", placeholder="Item Description", rows="4") }}
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.category.label(class="form-label") }}
+                    {% if form.category.errors %}
+                        {{ form.category(class="form-input is-invalid") }}
+                        <ul class="form-errors">
+                            {% for error in form.category.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        {{ form.category(class="form-input", placeholder="e.g., coffee, pastry, beverage, food") }}
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.price.label(class="form-label") }}
+                    {% if form.price.errors %}
+                        {{ form.price(class="form-input is-invalid") }}
+                        <ul class="form-errors">
+                            {% for error in form.price.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        {{ form.price(class="form-input", placeholder="0.00") }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form.image.label(class="form-label") }}
+                {% if form.image.errors %}
+                    {{ form.image(class="form-input is-invalid") }}
+                    <ul class="form-errors">
+                        {% for error in form.image.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    {{ form.image(class="form-input") }}
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                {{ form.submit(class="btn btn-primary") }}
+                <a href="{{ url_for('admin_menu') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

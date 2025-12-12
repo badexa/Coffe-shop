@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Calisto - Premium Coffee & Pastries{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <video class="hero-video" autoplay loop muted playsinline id="heroVideo">
+        <source src="{{ url_for('static', filename='videos/hero.mp4') }}" type="video/mp4">
+    </video>
+    <button class="video-mute-btn" id="videoMuteBtn" title="Unmute video">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    <div class="hero-content">
+        <h1 class="hero-title">Calisto</h1>
+        <p class="hero-subtitle">Premium Coffee & Fresh Pastries</p>
+        <p class="hero-description">Experience the perfect blend of quality coffee and warm hospitality</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('menu') }}" class="btn btn-primary">Explore Menu</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Items -->
+<section class="featured-section">
+    <div class="container">
+        <h2 class="section-title">Featured Items</h2>
+        <p class="section-subtitle">Try our most popular selections</p>
+        
+        <div class="menu-grid">
+            {% if featured_items %}
+            {% for item in featured_items %}
+            <div class="menu-card">
+                <div class="menu-image">
+                    <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect fill='%23f5f1ed' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-size='14' fill='%235d4e37'%3E{{ item.name }}%3C/text%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                    <span class="category-badge">{{ item.category|title }}</span>
+                </div>
+                <div class="menu-info">
+                    <h3>{{ item.name }}</h3>
+                    <div class="menu-footer">
+                        <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                        <button class="btn-icon"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="no-items">No menu items available yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Calisto?</h2>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Premium Beans</h3>
+                <p>Sourced from the finest coffee regions around the world</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-users"></i>
+                <h3>Friendly Atmosphere</h3>
+                <p>A welcoming space perfect for work, meetings, or relaxation</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-utensils"></i>
+                <h3>Fresh Pastries</h3>
+                <p>Baked daily with the finest ingredients</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-wifi"></i>
+                <h3>Free Wi-Fi</h3>
+                <p>Stay connected while you enjoy your perfect cup</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

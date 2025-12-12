@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}About - Calisto Coffee Shop{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <h1 class="section-title">About Calisto</h1>
+
+        <!-- Story Section -->
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>Calisto was born from a passion for exceptional coffee and creating a community space where people can connect, work, and relax. Founded in 2020, we've become a beloved destination for coffee enthusiasts and those seeking a warm, welcoming atmosphere.</p>
+                <p>Our mission is simple: serve the finest coffee, paired with fresh pastries, in an environment that feels like a second home to our customers.</p>
+            </div>
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/1.jpg') }}" alt="Calisto Coffee Shop">
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div class="values-section">
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Quality</h3>
+                    <p>We believe in quality over quantity. Every coffee bean is carefully selected and roasted to perfection.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Community</h3>
+                    <p>We foster a sense of community where customers become friends and our space becomes a gathering place.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to sustainable practices and ethical sourcing of our coffee and ingredients.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Service</h3>
+                    <p>Our team is dedicated to providing exceptional service and making every visit memorable.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2>Meet Our Team</h2>
+            <p class="section-subtitle">Passionate experts dedicated to your perfect coffee experience</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/khalid.jpeg') }}" alt="Team Member">
+                    <h3>Khalid Haddad</h3>
+                    <p class="role">Founder & Head Barista</p>
+                    <p>With 15 years of barista experience, Khalid crafts the perfect cup every time.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/najat.png') }}" alt="Team Member">
+                    <h3>Najat Haddad</h3>
+                    <p class="role">Coffee Roaster</p>
+                    <p>Najat sources premium beans from around the world and roasts them to perfection.</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Why Us -->
+        <div class="why-us-section">
+            <h2>Why Coffee Lovers Choose Calisto</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>Ethically Sourced Coffee</h3>
+                        <p>We partner directly with farmers who share our commitment to quality and sustainability</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>Cozy Atmosphere</h3>
+                        <p>From comfortable seating to warm lighting, every detail creates the perfect ambiance</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>Expert Baristas</h3>
+                        <p>Our trained baristas create beautiful latte art and perfectly extracted espresso shots</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>Free Wi-Fi & Workspace</h3>
+                        <p>Perfect for remote work or studying with unlimited coffee refills</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

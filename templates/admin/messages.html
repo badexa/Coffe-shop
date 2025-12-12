@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Contact Messages{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <h1 class="section-title">Contact Messages</h1>
+        <p class="section-subtitle">Total Messages: <strong>{{ messages|length }}</strong></p>
+
+        {% if messages %}
+        <div class="admin-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Received</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for message in messages %}
+                    <tr>
+                        <td><strong>{{ message.name }}</strong></td>
+                        <td><a href="mailto:{{ message.email }}">{{ message.email }}</a></td>
+                        <td>{{ message.subject }}</td>
+                        <td>{{ message.message[:80] }}{% if message.message|length > 80 %}...{% endif %}</td>
+                        <td>{{ message.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="no-items-message">
+            <p>No messages yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

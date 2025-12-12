@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - Calisto Coffee Shop{% endblock %}
+
+{% block content %}
+<section class="gallery-section">
+    <div class="container">
+        <h1 class="section-title">Gallery</h1>
+        <p class="section-subtitle">Explore the ambiance of Calisto</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/cozy.jpg') }}"  alt="Gallery Image 1">
+                <div class="gallery-overlay">
+                    <p>Cozy Interior</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/coffe.jpg') }}"  alt="Gallery Image 2">
+                <div class="gallery-overlay">
+                    <p>Signature Espresso</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/pas.jpg') }}"  alt="Gallery Image 3">
+                <div class="gallery-overlay">
+                    <p>Fresh Pastries</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/entrance.jpg') }}"  alt="Gallery Image 4">
+                <div class="gallery-overlay">
+                    <p>Entrance</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/Dec.jpg') }}"  alt="Gallery Image 5">
+                <div class="gallery-overlay">
+                    <p>Comfortable Seating</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+               <img src="{{ url_for('static', filename='images/serv.jpg') }}"  alt="Gallery Image 6">
+                <div class="gallery-overlay">
+                    <p>Service Counter</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/menu.jpg') }}"  alt="Gallery Image 7">
+                <div class="gallery-overlay">
+                    <p>Menu</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/outdoor.jpg') }}"  alt="Gallery Image 8">
+                <div class="gallery-overlay">
+                    <p>Outdoor Terrace</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ url_for('static', filename='images/qua.jpg') }}"  alt="Gallery Image 8">
+                <div class="gallery-overlay">
+                    <p>Quality</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="gallery-info">
+            <h2>Experience Calisto</h2>
+            <p>Step into our cozy coffee shop and experience the perfect blend of quality, comfort, and community. From our carefully curated interior design to our expertly crafted beverages, every moment at Calisto is designed to delight your senses.</p>
+            <p>Visit us today and discover why Calisto has become the favorite destination for coffee lovers in our community.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

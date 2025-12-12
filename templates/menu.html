@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - Calisto Coffee Shop{% endblock %}
+
+{% block content %}
+<section class="menu-section">
+    <div class="container">
+        <h1 class="section-title">Our Menu</h1>
+        <p class="section-subtitle">Discover our delicious selection</p>
+
+        <!-- Family Frappe Section -->
+        {% if family_frappe %}
+        <div class="menu-category">
+            <h2 class="category-title"><i class="fas fa-ice-cream"></i> Family Frappe</h2>
+            <div class="menu-grid">
+            {% for item in family_frappe %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect fill='%23f5f1ed' width='300' height='220'/%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                        <span class="category-badge">{{ item.category|title }}</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                            <button class="btn-icon" title="Add to favorites"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Coffee Classique Section -->
+        {% if coffee_classique %}
+        <div class="menu-category">
+            <h2 class="category-title"><i class="fas fa-coffee"></i> Coffee Classique</h2>
+            <div class="menu-grid">
+            {% for item in coffee_classique %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect fill='%23f5f1ed' width='300' height='220'/%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                        <span class="category-badge">{{ item.category|title }}</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                            <button class="btn-icon" title="Add to favorites"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Calisto Cocktails Section -->
+        {% if calisto_cocktails %}
+        <div class="menu-category">
+            <h2 class="category-title"><i class="fas fa-cocktail"></i> Calisto Cocktails</h2>
+            <div class="menu-grid">
+            {% for item in calisto_cocktails %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect fill='%23f5f1ed' width='300' height='220'/%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                        <span class="category-badge">{{ item.category|title }}</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                            <button class="btn-icon" title="Add to favorites"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Capuccino Section -->
+        {% if cappuccino %}
+        <div class="menu-category">
+            <h2 class="category-title"><i class="fas fa-mug-hot"></i> Capuccino</h2>
+            <div class="menu-grid">
+            {% for item in cappuccino %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect fill='%23f5f1ed' width='300' height='220'/%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                        <span class="category-badge">{{ item.category|title }}</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                            <button class="btn-icon" title="Add to favorites"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Ice Latte Section -->
+        {% if ice_latte %}
+        <div class="menu-category">
+            <h2 class="category-title"><i class="fas fa-snowflake"></i> Ice Latte</h2>
+            <div class="menu-grid">
+            {% for item in ice_latte %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect fill='%23f5f1ed' width='300' height='220'/%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                        <span class="category-badge">{{ item.category|title }}</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                            <button class="btn-icon" title="Add to favorites"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Family Chocolat Section -->
+        {% if family_chocolat %}
+        <div class="menu-category">
+            <h2 class="category-title"><i class="fas fa-mug-hot"></i> Family Chocolat</h2>
+            <div class="menu-grid">
+            {% for item in family_chocolat %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img loading="lazy" src="{% if item.image_url != 'placeholder.jpg' %}{{ url_for('static', filename='uploads/' + item.image_url) }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect fill='%23f5f1ed' width='300' height='220'/%3E%3C/svg%3E{% endif %}" alt="{{ item.name }}">
+                        <span class="category-badge">{{ item.category|title }}</span>
+                    </div>
+                    <div class="menu-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="description">{{ item.description }}</p>
+                        <div class="menu-footer">
+                            <span class="price">{{ "%.0f"|format(item.price) }}DH</span>
+                            <button class="btn-icon" title="Add to favorites"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not family_frappe and not coffee_classique and not calisto_cocktails and not cappuccino and not ice_latte and not family_chocolat %}
+        <div class="no-items-message">
+            <p>No menu items available yet. Check back soon!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

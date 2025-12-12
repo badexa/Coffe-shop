@@ -1,0 +1,231 @@
+Calisto Coffee Shop Website - Directory Structure
+==================================================
+
+Calisto/
+│
+├── 📄 Documentation Files (6)
+│   ├── START_HERE.md                  ← READ THIS FIRST! (Quick welcome)
+│   ├── QUICK_START.md                 ← Fast setup guide (5 min)
+│   ├── README.md                      ← Complete documentation
+│   ├── SETUP_GUIDE.md                 ← Customization guide
+│   ├── PROJECT_OVERVIEW.md            ← Visual design guide
+│   ├── FILE_MANIFEST.md               ← File reference
+│   └── COMPLETION_SUMMARY.md          ← What has been created
+│
+├── 🚀 Startup Scripts (2)
+│   ├── RUN_APP.ps1                    ← PowerShell launcher
+│   ├── RUN_APP.bat                    ← Command Prompt launcher
+│   └── DIRECTORY_STRUCTURE.txt        ← This file
+│
+├── 🐍 Backend Application (2)
+│   ├── app.py                         ← Flask application (MAIN)
+│   └── requirements.txt               ← Python dependencies
+│
+├── 📁 templates/ (HTML Pages - 12 files)
+│   │
+│   ├── 🏠 Public Pages (6)
+│   │   ├── base.html                  ← Master layout (inherited by all)
+│   │   ├── index.html                 ← Home page
+│   │   ├── menu.html                  ← Menu page
+│   │   ├── about.html                 ← About page
+│   │   ├── gallery.html               ← Gallery page
+│   │   ├── reservations.html          ← Reservations/booking
+│   │   └── contact.html               ← Contact form
+│   │
+│   └── 🔧 Admin Pages (5 in admin/ subfolder)
+│       ├── admin/menu.html            ← Menu management
+│       ├── admin/add_item.html        ← Add menu item
+│       ├── admin/edit_item.html       ← Edit menu item
+│       ├── admin/reservations.html    ← View reservations
+│       └── admin/messages.html        ← View messages
+│
+├── 📁 static/ (Assets)
+│   │
+│   ├── 🎨 css/
+│   │   └── style.css                  ← Main stylesheet (24KB)
+│   │                                     - CSS variables
+│   │                                     - Component styles
+│   │                                     - Responsive design
+│   │                                     - Coffee shop theme
+│   │
+│   ├── 💻 js/
+│   │   └── main.js                    ← JavaScript (4KB)
+│   │                                     - Form validation
+│   │                                     - Smooth scrolling
+│   │                                     - Animations
+│   │
+│   └── 🖼️ images/
+│       └── (empty - add your images here)
+│
+├── ⚙️ Configuration
+│   └── .gitignore                     ← Git ignore rules
+│
+└── 💾 Database (auto-created)
+    └── calisto.db                     ← SQLite database
+                                         - MenuItem table
+                                         - Reservation table
+                                         - ContactMessage table
+                                         - Created on first run
+
+
+KEY FILES EXPLANATION
+====================
+
+📄 START_HERE.md
+   └─ Your quick welcome guide - START HERE!
+
+🐍 app.py
+   └─ The Flask web application - THE HEART OF YOUR WEBSITE
+
+🎨 style.css
+   └─ All styling - coffee shop theme with modern design
+
+📄 base.html
+   └─ Master template - inherited by all pages
+
+📁 templates/
+   └─ All HTML pages for your website
+
+📁 static/
+   └─ CSS, JavaScript, and images
+
+
+HOW TO USE
+==========
+
+1. Run the startup script:
+   .\RUN_APP.ps1 (PowerShell)
+   or
+   RUN_APP.bat (Command Prompt)
+
+2. Website starts at:
+   http://localhost:5000
+
+3. Admin panel at:
+   http://localhost:5000/admin/menu
+
+4. Stop the app:
+   Press Ctrl + C in terminal
+
+
+CUSTOMIZATION GUIDE
+===================
+
+Change Colors:
+   → Edit: static/css/style.css
+
+Change Content:
+   → Edit: templates/[page].html
+
+Change Business Info:
+   → Edit: templates/base.html (footer)
+
+Add Menu Items:
+   → Use: Admin panel at /admin/menu
+
+Replace Images:
+   → Upload to: static/images/
+   → Update URLs in templates
+
+
+QUICK REFERENCE
+===============
+
+Public Pages:
+   /                      Home page
+   /menu                  Menu page
+   /about                 About page
+   /gallery               Gallery page
+   /reservations          Reservations page
+   /contact               Contact page
+
+Admin Pages:
+   /admin/menu            Menu management
+   /admin/menu/add        Add menu item
+   /admin/menu/edit/<id>  Edit menu item
+   /admin/reservations    View reservations
+   /admin/messages        View messages
+
+API:
+   /api/menu              JSON menu data
+
+
+FILE SIZES
+==========
+
+app.py              ~9.6 KB  (Backend application)
+style.css           ~24 KB   (All styling)
+main.js             ~4 KB    (JavaScript)
+Each HTML           ~3-6 KB  (Templates)
+
+TOTAL: ~150 KB (excluding images)
+
+
+GETTING STARTED
+===============
+
+Step 1: Read START_HERE.md
+Step 2: Run RUN_APP.ps1 or RUN_APP.bat
+Step 3: Visit http://localhost:5000
+Step 4: Explore the website
+Step 5: Add menu items via admin
+Step 6: Update images and info
+Step 7: Deploy when ready!
+
+
+QUESTIONS?
+==========
+
+Documentation:
+   - START_HERE.md       Quick overview
+   - QUICK_START.md      Fast setup
+   - README.md           Complete guide
+   - SETUP_GUIDE.md      Customization
+   - PROJECT_OVERVIEW.md Visual guide
+   - FILE_MANIFEST.md    File reference
+
+
+TECHNOLOGY STACK
+================
+
+Backend:
+   - Python 3.7+
+   - Flask 3.0.0
+   - SQLAlchemy 3.1.1
+   - WTForms 3.1.1
+
+Frontend:
+   - HTML5
+   - CSS3 (custom, no Bootstrap)
+   - JavaScript (vanilla)
+   - Font Awesome 6.4.0
+   - Google Fonts
+
+Database:
+   - SQLite
+
+
+WHAT YOU HAVE
+=============
+
+✓ 7 Beautiful public pages
+✓ 5 Admin management pages
+✓ Professional styling
+✓ Responsive design
+✓ Menu management
+✓ Reservation system
+✓ Contact form
+✓ Complete documentation
+✓ Startup scripts
+✓ Sample data
+
+
+STATUS: ✅ READY TO USE
+
+Your Calisto Coffee Shop website is complete and ready to customize!
+
+======================================
+  Questions? Start with START_HERE.md
+  Ready? Run RUN_APP.ps1 or RUN_APP.bat
+  Need help? Check README.md
+======================================
