@@ -221,13 +221,14 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 100;
+    min-height: 120px;
 }
 
 .navbar .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
 }
 
 .nav-brand h1 {
@@ -241,10 +242,15 @@ a:hover {
 }
 
 .logo-img {
-    height: 80px;
-    width: 80px;
+    height: 110px;
+    width: 110px;
     border-radius: 50%;
     object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
 }
 
 .nav-menu {
@@ -273,6 +279,37 @@ a:hover {
 
 .nav-link:hover::after {
     width: 100%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    gap: 6px;
+    z-index: 101;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
 }
 
 /* ========================================
@@ -1274,9 +1311,55 @@ tbody tr:hover {
         font-size: 1.25rem;
     }
 
+    .logo-img {
+        height: 85px;
+        width: 85px;
+    }
+
+    .navbar {
+        min-height: 110px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
     .nav-menu {
-        gap: var(--spacing-md);
-        font-size: 0.9rem;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-white);
+        flex-direction: column;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        list-style: none;
+        box-shadow: var(--shadow-md);
+        padding: 0;
+    }
+
+    .nav-menu.active {
+        max-height: 500px;
+        padding: var(--spacing-md) 0;
+    }
+
+    .nav-menu li {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-menu li:last-child {
+        border-bottom: none;
+    }
+
+    .nav-link {
+        display: block;
+    }
+
+    .nav-link::after {
+        display: none;
     }
 
     .form-row {
@@ -1297,6 +1380,11 @@ tbody tr:hover {
 
     .about-content {
         grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
     }
 
     .contact-grid {
@@ -1342,17 +1430,38 @@ tbody tr:hover {
         font-size: 1.25rem;
     }
 
+    h3 {
+        font-size: 1.25rem;
+    }
+
     .nav-brand h1 {
         font-size: 1.25rem;
     }
 
+    .logo-img {
+        height: 70px;
+        width: 70px;
+    }
+
+    .navbar {
+        min-height: 100px;
+    }
+
+    .navbar .container {
+        padding: var(--spacing-xs);
+    }
+
     .nav-menu {
-        flex-wrap: wrap;
-        gap: var(--spacing-sm);
+        max-height: 0;
+        top: 65px;
+    }
+
+    .nav-menu.active {
+        max-height: 400px;
     }
 
     .hero {
-        padding: 4rem var(--spacing-md);
+        padding: 3rem var(--spacing-md);
     }
 
     .hero-title {
@@ -1363,8 +1472,25 @@ tbody tr:hover {
         font-size: 1rem;
     }
 
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
     .menu-grid {
         grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .menu-card {
+        border-radius: var(--radius-lg);
+    }
+
+    .menu-image {
+        height: 180px;
+    }
+
+    .menu-info {
+        padding: var(--spacing-md);
     }
 
     .benefits-grid {
@@ -1383,6 +1509,60 @@ tbody tr:hover {
         padding: var(--spacing-md);
     }
 
+    .form-group {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .form-label {
+        font-size: 0.95rem;
+    }
+
+    .form-input {
+        font-size: 16px;
+        padding: var(--spacing-sm);
+    }
+
+    .btn {
+        width: 100%;
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.95rem;
+    }
+
+    .btn-small {
+        width: 100%;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    .gallery-item {
+        height: 150px;
+    }
+
+    .team-member img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .footer-section h3 {
+        font-size: 1.1rem;
+    }
+
+    .social-links {
+        gap: var(--spacing-sm);
+    }
+
+    .social-links a {
+        font-size: 1.5rem;
+    }
+
     table {
         font-size: 0.75rem;
         width: 100%;
@@ -1390,5 +1570,24 @@ tbody tr:hover {
 
     th, td {
         padding: 8px 4px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    .action-buttons a {
+        width: 100%;
+        text-align: center;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    section {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .container {
+        padding: 0 var(--spacing-sm);
     }
 }

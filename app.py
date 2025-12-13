@@ -1,10 +1,10 @@
-from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed
-from wtforms import StringField, IntegerField, FloatField, SubmitField, TextAreaField
+from wtforms import StringField, IntegerField, FloatField, SubmitField, TextAreaField, PasswordField
 from wtforms.validators import DataRequired, Email, NumberRange
-from functools import lru_cache
+from functools import lru_cache, wraps
 import os
 from datetime import datetime
 from werkzeug.utils import secure_filename
@@ -97,6 +97,19 @@ class ContactForm(FlaskForm):
     message = TextAreaField('Message', validators=[DataRequired()])
     submit = SubmitField('Send Message')
 
+class AdminLoginForm(FlaskForm):
+    password = PasswordField('Admin Password', validators=[DataRequired()])
+    submit = SubmitField('Login')
+
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'admin_logged_in' not in session:
+            flash('Please login to access admin panel', 'warning')
+            return redirect(url_for('admin_login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
 # Routes
 @app.route('/')
 def index():
@@ -132,13 +145,34 @@ def contact():
         return redirect(url_for('contact'))
     return render_template('contact.html', form=form)
 
+@app.route('/admin/login', methods=['GET', 'POST'])
+def admin_login():
+    form = AdminLoginForm()
+    if form.validate_on_submit():
+        admin_password = os.environ.get('ADMIN_PASSWORD', 'admin123')
+        if form.password.data == admin_password:
+            session['admin_logged_in'] = True
+            flash('Welcome to Admin Panel!', 'success')
+            return redirect(url_for('admin_menu'))
+        else:
+            flash('Invalid password', 'danger')
+    return render_template('admin/login.html', form=form)
+
+@app.route('/admin/logout')
+def admin_logout():
+    session.pop('admin_logged_in', None)
+    flash('You have been logged out', 'success')
+    return redirect(url_for('index'))
+
 # Admin Routes
 @app.route('/admin/menu')
+@login_required
 def admin_menu():
     items = MenuItem.query.all()
     return render_template('admin/menu.html', items=items)
 
 @app.route('/admin/menu/add', methods=['GET', 'POST'])
+@login_required
 def add_menu_item():
     form = MenuItemForm()
     if form.validate_on_submit():
@@ -165,6 +199,7 @@ def add_menu_item():
     return render_template('admin/add_item.html', form=form)
 
 @app.route('/admin/menu/edit/<int:id>', methods=['GET', 'POST'])
+@login_required
 def edit_menu_item(id):
     item = MenuItem.query.get_or_404(id)
     form = MenuItemForm()
@@ -193,6 +228,7 @@ def edit_menu_item(id):
     return render_template('admin/edit_item.html', form=form, item=item)
 
 @app.route('/admin/menu/delete/<int:id>')
+@login_required
 def delete_menu_item(id):
     item = MenuItem.query.get_or_404(id)
     db.session.delete(item)
@@ -202,6 +238,7 @@ def delete_menu_item(id):
     return redirect(url_for('admin_menu'))
 
 @app.route('/admin/messages')
+@login_required
 def admin_messages():
     messages = ContactMessage.query.order_by(ContactMessage.created_at.desc()).all()
     return render_template('admin/messages.html', messages=messages)
